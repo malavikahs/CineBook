@@ -1,0 +1,11 @@
+import { Navigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+
+/** Redirects to /login when not logged in (or to / when admin is required but user is not admin). */
+export default function ProtectedRoute({ children, admin = false }) {
+  const { user, isAdmin } = useAuth();
+  const location = useLocation();
+  if (!user) return <Navigate to="/login" state={{ from: location.pathname }} replace />;
+  if (admin && !isAdmin) return <Navigate to="/" replace />;
+  return children;
+}
